@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link 
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" 
+  rel="stylesheet" 
+/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Cormorant:wght@700&display=swap" rel="stylesheet">
+
+  <title>Bakery Website</title>
+  <style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #faebd7;
+  color: #333;
+  font-family: 'Cormorant', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 0.75rem 2rem;
+  border-bottom: 2px solid black;
+}
+.top-bar .phone-blink {
+  animation: blinkPhone 1s linear infinite;
+}
+.top-bar .green {
+  color: #7db46c;
+  animation: blinkGreen 1s alternate infinite;
+}
+@keyframes blinkPhone {
+  0% { color: #333; }
+  50% { color: #fff; }
+  100% { color: #333; }
+}
+@keyframes blinkGreen {
+  0% { color: #7db46c; }
+  50% { color: #fff; }
+  100% { color: #7db46c; }
+}
+.header {
+  background: #fff;
+  box-shadow: 0 1px 2px #eee;
+  padding: 0.6rem 2rem 0.8rem 2rem;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+   border-bottom: 2px solid black;
+}
+.logo-container {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-width: 120px;
+}
+.logo-blink {
+  display: flex;
+  align-items: center;
+  border: 2px solid #222;
+  border-radius: 50%;
+  width: 110px;
+  height: 110px;
+  justify-content: center;
+  background: #faebd7;
+  position: relative;
+  animation: blinkLogo 1s linear infinite;
+}
+@keyframes blinkLogo {
+  0% { background: #faebd7; }
+  50% { background: #fff; }
+  100% { background: #faebd7; }
+}
+.logo-img {
+  width: 48px;
+  margin-right: 7px;
+}
+.logo-text {
+  color: #d83848;
+  font-family: 'Cormorant', serif;
+  font-weight: bold;
+  font-size: 1.7rem;
+}
+.main-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  width: 80%;
+}
+.search-bar input {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 1.5rem 0 0 1.5rem;
+  border: 2px solid #e3bc85;
+  outline: none;
+  width: 260px;
+}
+.search-bar button {
+  border-radius: 0 1.5rem 1.5rem 0;
+  border: 2px solid #e3bc85;
+  border-left: none;
+  background: #fff;
+  cursor: pointer;
+  padding: 0.4rem 1rem 0.4rem 6px;
+}
+.nav-links {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  width: 100%;
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #222;
+  padding: 0.2rem 0.7rem;
+  font-family: 'Poppins', sans-serif;
+  transition: color 0.2s;
+}
+.nav-links a.active, .nav-links a:hover {
+  color: #e3bc85;
+  font-weight: 600;
+}
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-left:auto;
+}
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.profile {
+  position: relative;
+  cursor: pointer;
+}
+.profile-pic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  object-fit: cover;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  padding: 0.7rem 1.2rem;
+  z-index: 20;
+  min-width: 160px;
+  flex-direction: column;
+}
+.dropdown-menu a {
+  color: #222;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  margin: 8px 0;
+  font-size: 1rem;
+  display: block;
+}
+.profile.open .dropdown-menu {
+  display: flex;
+}
+/* Bell popup styling */
+.bell-popup {
+  display: none;
+  position: absolute;
+  left: 53%;
+  top: 105px;
+  transform: translate(-50%, 0);
+  background: #fff;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e3bc85;
+  color: #222;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 0 8px rgba(0,0,0,0.04);
+  font-size: 1rem;
+  z-index: 10;
+}
+.bell-popup.visible {
+  display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 860px) {
+  .main-bar {
+    width: 100%;
+    align-items: stretch;
+  }
+  .search-bar {
+    width: 100%;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 600px) {
+  .header, .top-bar {
+    padding: 0.5rem 0.5rem;
+  }
+  .logo-container, .logo-blink {
+    min-width: 60px;
+    width: 60px;
+    height: 60px;
+  }
+  .logo-img {
+    width: 24px;
+    margin-right: 3px;
+  }
+  .logo-text {
+    font-size: 1rem;
+  }
+  .profile-pic {
+    width: 24px;
+    height: 24px;
+  }
+  .bell-popup {
+    top: 90px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+ .container{
+    max-width:1100px;
+    margin:28px auto;
+    padding:0 20px 60px;
+  }
+
+  .product-row{
+    background:#fff;
+    border:1px solid #ddd;
+    display:grid;
+    grid-template-columns: 120px 1fr 220px;
+    align-items:center;
+    gap:24px;
+    padding:18px 20px;
+    border-radius:4px;
+  }
+  .product-row img{ width:110px; height:120px; object-fit:cover; border-radius:4px; }
+  .product-name{ font-size:20px; font-weight:500; }
+  .product-date{ text-align:center; font-size:18px; color:#111; }
+  .product-price{ text-align:right; color: #10b84a; font-weight:600; font-size:18px; }
+
+  .main{
+    display:flex;
+    gap:44px;
+    margin-top:40px;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+
+  .summary-card{
+    width:320px;
+    background:white;
+    border-radius:10px;
+    border:1px solid rgba(0,0,0,0.18);
+    box-shadow: 0 6px 0 rgba(0,0,0,0.06), 0 8px 14px rgba(0,0,0,0.06);
+    padding:12px;
+  }
+  .summary-card h3{ margin:8px 10px; font-size:20px; font-weight:600; }
+  .summary-lines{ border-top:1px solid rgba(0,0,0,0.06); border-bottom:1px solid rgba(0,0,0,0.06); padding:12px 6px; }
+  .line{ display:flex; justify-content:space-between; padding:8px 6px; font-size:15px; }
+  .total{ display:flex; justify-content:space-between; padding:12px 6px; align-items:center; }
+  .total .amount{ color:var(--accent-green); font-weight:700; }
+
+  
+  .payment-panel{
+    flex:1;
+    min-width:320px;
+    max-width:680px;
+  }
+  .payment-area{
+    background: #d9b486;
+    border-radius:6px;
+    padding:36px 36px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    align-items:flex-start;
+    transition:all .28s ease;
+  }
+
+  .payment-area h3{ margin:0; font-size:22px; font-weight:600; width:100%; text-align:center; }
+
+  .icons-pill{
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    gap:24px;
+    background:#fff;
+    border-radius:12px;
+    padding:14px 22px;
+    width:100%;
+    max-width:560px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.04);
+    border:1px solid rgba(0,0,0,0.06);
+  }
+
+  .pay-icon{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    padding:6px 10px;
+    border-radius:8px;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+
+  .logo{ width:52px; height:36px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; font-size:13px; }
+  .logo-g{ background: linear-gradient(90deg,#3b82f6,#7dd3fc); }
+  .logo-p{ background: linear-gradient(90deg,#8b5cf6,#a78bfa); }
+  .logo-pay{ background: linear-gradient(90deg,#2563eb,#60a5fa); }
+
+  .pay-icon.selected{ box-shadow: 0 8px 20px rgba(0,0,0,0.12); transform: translateY(-3px); }
+
+  .enter-btn{
+    background:#000;
+    color:#fff;
+    border:0;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    align-self:center;
+    margin-top:6px;
+  }
+
+ 
+  .details-form {
+    width:100%;
+    max-width:520px;
+    background: transparent;
+    margin-top:6px;
+    overflow:hidden;
+    transform-origin: top center;
+    transition: all .32s cubic-bezier(.2,.9,.2,1);
+    height:0;
+    opacity:0;
+    padding:0 12px;
+  }
+
+  .details-form.open {
+    height:210px;
+    opacity:1;
+    padding:12px;
+  }
+
+  .form-row { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .form-row label{ font-weight:600; color:#fff; }
+  .text-input {
+    width:100%;
+    padding:10px 12px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.12);
+    color:#111;
+    outline:none;
+  }
+  .text-input::placeholder{ color:#666; }
+
+  .confirm-btn{
+    background:#000;
+    color:#fff;
+    padding:10px 18px;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+    display:inline-block;
+  }
+
+  .overlay {
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    background: rgba(0,0,0,0.18);
+  }
+  .overlay.show { display:flex; }
+
+  .success-box{
+    background:#fff;
+    padding:28px 34px;
+    border-radius:12px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.28);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+    min-width:260px;
+  }
+
+  .tick {
+    width:92px;
+    height:92px;
+    border-radius:50%;
+    background:#10b84a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 30px rgba(16,184,74,0.26);
+  }
+
+  .tick svg { width:46px; height:46px; color:#fff; }
+
+  .success-text { font-size:18px; font-weight:600; color:#111; }
+
+  @media (max-width:920px){
+    .main{ gap:20px; align-items:flex-start; }
+    .product-row{ grid-template-columns: 90px 1fr 140px; padding:14px; }
+    .payment-area{ padding:24px; }
+  }
+  @media (max-width:720px){
+    .product-row{ grid-template-columns: 80px 1fr; grid-auto-rows:auto; }
+    .main{ flex-direction:column; align-items:center; }
+    .summary-card, .payment-panel{ width:100%; max-width:680px; }
+  }
+
+footer {
+  background: #f8f1e4;
+  color: #333;
+  padding: 20px;
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.footer-column {
+  flex: 1 1 180px;
+  margin: 10px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  font-size: 22px;
+}
+
+.footer-column ul li {
+  margin-bottom: 6px;
+}
+
+.contact p {
+  margin: 5px 0;
+   font-size: 20px;
+}
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-icons .social i {
+  font-size: 24px;
+  color: black;   
+  transition: color 0.3s ease;
+}
+
+
+.footer-bottom {
+  text-align: center;
+  font-size: 20px;
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+.footer-bottom a {
+  color: #333;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+
+@media (max-width: 768px) {
+  .promo {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-column {
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+<body>
+
+
+<div class="top-bar">
+  <span>Free Delivery Above 999</span>
+  <span>Get 25% Off for first order</span>
+  <span class="phone-blink">Call-<span class="green">123-456-789</span></span>
+</div>
+<header class="header">
+  <div class="logo-container">
+    <div class="logo-blink">
+      <span class="logo-text">Bakery</span>
+    </div>
+  </div>
+  <div class="main-bar">
+    <div class="search-bar">
+      <input type="text" placeholder="Search product" id="searchInput" />
+      <button id="searchBtn">
+        <svg height="20" width="20" viewBox="0 0 20 20"><circle cx="9" cy="9" r="7" stroke="black" stroke-width="2" fill="none"/><line x1="14" y1="14" x2="19" y2="19" stroke="black" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+    <div class="icons">
+      <div class="profile" tabindex="0">
+        <img src="profile.png" alt="Profile" class="profile-pic" />
+        <div class="dropdown-menu">
+          <a href="info.html">Account Info</a>
+          <a href="order.html">My Order</a>
+          <a href="track.html">Track Order</a>
+          <a href="password.html">Password Manager</a>
+          <a href="logout.html">Logout</a>
+        </div>
+      </div>
+      <a href="wishlist.html">
+      <button class="icon-btn"><svg height="24" width="24" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.04 4.5 2.09C13.09 4.04 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="black"/></svg></button></a>
+      <a href="cart.html"><button class="icon-btn"><svg height="24" width="24" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2c1.1 0 2-.9 2-2s-.9-2-2-2zM7.34 6l.26-2h9.8l.26 2H21v2h-2l-1.1 9.12c-.09.77-.77 1.37-1.54 1.37H8.64c-.77 0-1.45-.61-1.54-1.37L6 8H4V6h3.34z" fill="black"/></svg></button></a>
+      <button class="icon-btn bell-btn"><svg height="24" width="24" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 10-3 0v.68A6.44 6.44 0 006 11v5l-1.29 1.29c-.63.63-.19 1.71.7 1.71h14c.89 0 1.33-1.08.7-1.71L18 16z" fill="black"/></svg></button>
+    </div>
+  </div>
+  <div class="bell-popup">Notifications enabled!</div>
+</header>
+<script>
+  // Profile dropdown toggle
+document.querySelector('.profile').addEventListener('click', function (e) {
+  e.stopPropagation();
+  this.classList.toggle('open');
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function (e) {
+  document.querySelector('.profile').classList.remove('open');
+});
+
+// Bell icon popup
+const bellBtn = document.querySelector('.bell-btn');
+const bellPopup = document.querySelector('.bell-popup');
+bellBtn.addEventListener('click', function (e) {
+  e.stopPropagation();
+  bellPopup.classList.toggle('visible');
+  setTimeout(() => bellPopup.classList.remove('visible'), 1800);
+});
+
+// Nav link active highlight and redirect
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', function () {
+    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+    window.location.href = this.getAttribute('href');
+  });
+});
+
+// Search bar redirect
+document.getElementById('searchBtn').addEventListener('click', function () {
+  window.location.href = 'search.html?q=' + encodeURIComponent(document.getElementById('searchInput').value);
+});
+
+</script>
+<div class="container">
+
+  <div class="product-row" aria-label="cart item">
+    <img src="happy bday.png" alt="Cake" />
+    <div class="product-name">Birthday Browny Mac</div>
+    <div class="product-date">22 August 2025</div>
+    <div class="product-price">₹850</div>
+  </div>
+
+  <div class="main">
+    <div class="summary-card" role="region" aria-label="Order summary">
+      <h3>Order Summary</h3>
+
+      <div class="summary-lines">
+        <div class="line"><div>Items</div><div>1</div></div>
+        <div class="line"><div>Subtotal</div><div>Rs.1000</div></div>
+        <div class="line"><div>Shipping</div><div>Rs.00.0</div></div>
+        <div class="line"><div>Taxes</div><div>Rs.00.0</div></div>
+        <div class="line"><div>Coupen Discount</div><div>Rs.150</div></div>
+      </div>
+
+      <div class="total"><div style="font-weight:500">Total</div><div class="amount">₹850</div></div>
+    </div>
+
+    <div class="payment-panel">
+      <div class="payment-area" role="region" aria-label="Payment options">
+        <h3>Payment UPI Details</h3>
+
+        <div style="width:100%; display:flex; flex-direction:column; gap:8px;">
+          <div class="upi-label" style="color:#fff;font-weight:700;">Choose method :</div>
+
+          <div class="icons-pill" id="iconsPill" role="list">
+            <div class="pay-icon selected" data-method="gpay" role="listitem" tabindex="0">
+              <div class="logo logo-g">G</div>
+              <div class="pay-label">Google Pay</div>
+            </div>
+
+            <div class="pay-icon" data-method="phone" role="listitem" tabindex="0">
+              <div class="logo logo-p">PP</div>
+              <div class="pay-label">PhonePe</div>
+            </div>
+
+            <div class="pay-icon" data-method="paypal" role="listitem" tabindex="0">
+              <div class="logo logo-pay">PA</div>
+              <div class="pay-label">PayPal</div>
+            </div>
+          </div>
+
+          <button id="enterDetails" class="enter-btn" type="button">Enter a Details</button>
+
+          <!-- hidden details form -->
+          <div id="detailsForm" class="details-form" aria-hidden="true">
+            <div class="form-row">
+              <label for="payerName" style="color:#fff;">Enter Name :</label>
+              <input id="payerName" class="text-input" type="text" placeholder="Full name" />
+            </div>
+
+            <div class="form-row">
+              <label for="upiId" style="color:#fff;">Enter UPI ID :</label>
+              <input id="upiId" class="text-input" type="text" placeholder="example@bank" />
+            </div>
+
+            <div style="display:flex; justify-content:center;">
+              <button id="confirmPayment" class="confirm-btn">Confirm payment</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- success overlay -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="success-box" role="status" aria-live="polite">
+    <div class="tick" aria-hidden="true">
+      <!-- SVG tick -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 6L9 17l-5-5"></path>
+      </svg>
+    </div>
+    <div class="success-text">Payment successful</div>
+  </div>
+</div>
+<script>
+  // Elements
+  const enterBtn = document.getElementById('enterDetails');
+  const detailsForm = document.getElementById('detailsForm');
+  const overlay = document.getElementById('overlay');
+  const confirmBtn = document.getElementById('confirmPayment');
+
+  const payerName = document.getElementById('payerName');
+  const upiId = document.getElementById('upiId');
+
+  
+  const REDIRECT_URL = 'order.html'; 
+
+ 
+  enterBtn.addEventListener('click', () => {
+    const open = detailsForm.classList.toggle('open');
+    detailsForm.setAttribute('aria-hidden', String(!open));
+    if(open){
+   
+      setTimeout(() => payerName.focus(), 80);
+      detailsForm.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+
+  
+  document.querySelectorAll('.pay-icon').forEach(icon => {
+    icon.addEventListener('click', () => {
+      document.querySelectorAll('.pay-icon').forEach(i=>i.classList.remove('selected'));
+      icon.classList.add('selected');
+    });
+    icon.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') icon.click(); })
+  });
+
+  // Confirm payment handler
+  confirmBtn.addEventListener('click', () => {
+    // basic validation
+    const name = payerName.value.trim();
+    const upi = upiId.value.trim();
+    if(!name){
+      alert('Please enter your name.');
+      payerName.focus();
+      return;
+    }
+    if(!upi){
+      alert('Please enter UPI ID.');
+      upiId.focus();
+      return;
+    }
+
+    // show success overlay
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+
+    // animate tick with a little scale effect
+    const tick = overlay.querySelector('.tick');
+    tick.style.transform = 'scale(.8)';
+    setTimeout(()=> tick.style.transform = 'scale(1)', 120);
+
+    // AFTER showing success, redirect to REDIRECT_URL
+    // (we give a short delay so user sees the success state)
+    setTimeout(() => {
+      // navigate to the final page
+      window.location.href = REDIRECT_URL;
+    }, 1200);
+  });
+
+  // close overlay if user presses Escape (optional)
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && overlay.classList.contains('show')){
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+    }
+  });
+
+  // prevent overlay click from accidentally closing (optional)
+  overlay.addEventListener('click', (e) => {
+    // clicking outside success box closes overlay
+    if(e.target === overlay){
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+    }
+  });
+
+  // ensure inputs empty on load
+  window.addEventListener('DOMContentLoaded', () => {
+    payerName.value = '';
+    upiId.value = '';
+  });
+</script>
+
+
+<footer>
+   <div class="footer-content">
+      <div class="footer-column">
+       <div class="logo-container">
+    <div class="logo-blink">
+      <span class="logo-text">Bakery</span>
+    </div>
+  </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer service</h4>
+        <ul>
+          <li>My Account</li>
+          <li>Checkup</li>
+          <li>FAQ</li>
+          <li>Return</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li>About us</li>
+          <li>Blogs</li>
+          <li>Contact us</li>
+          <li>Career</li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Our information</h4>
+        <ul>
+          <li>Privacy</li>
+          <li>Terms & Condition</li>
+          <li>Customer Feed back</li>
+        </ul>
+      </div>
+
+      <div class="footer-column contact">
+        <h4>Contact</h4>
+        <p>📱 Mobile: 123-456-789</p>
+        <p>📧 Email: Email_Bakery@gmail.com</p>
+        <p>📍 Address: 12,,north city-001</p>
+       <div class="social-icons">
+  <a href="#" class="social"><i class="fa-brands fa-whatsapp"></i></a>
+  <a href="#" class="social"><i class="fa-brands fa-twitter"></i></a>
+  <a href="#" class="social"><i class="fa-brands fa-instagram"></i></a>
+</div>
+
+      </div>
+    </div>
+ 
+    <div class="footer-bottom">
+      <p>© 2025 Bakery. co. All rights reserved.</p>
+      <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+
+</footer>
+
+
+</body>
+</html>
